@@ -1,0 +1,11 @@
+name = "repeated-dosing-lean"
+defaultTargets = ["RepeatedDosing"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "RepeatedDosing"
+roots = ["RepeatedDosing", "RepeatedDosing.Geometric", "RepeatedDosing.Bolus", "RepeatedDosing.Infusion", "RepeatedDosing.MichaelisMenten", "RepeatedDosing.Axioms", "RepeatedDosing.Witnesses"]

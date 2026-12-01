@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "repeated-dosing-lean: Machine-checked proofs on accumulation and steady state in repeated drug dosing"
+abstract: >-
+  Lean 4 (Mathlib) proofs, in the one-compartment model with linear elimination and
+  instantaneous intravenous bolus doses at a fixed interval, of the standard results on repeated
+  dosing, derived from the superposition of single doses. For a positive elimination rate
+  constant k, a positive interval tau and a positive concentration step D/V, the following are
+  proved: the
+  closed form of the peaks and troughs, their strict increase and convergence to their
+  steady-state values (the concentration still falls between doses, so the steady state is a
+  repeating pattern), the fraction of steady state reached after a given number of doses, which
+  does not depend on the dose (as a fraction of each regimen's own steady state), the
+  accumulation factor 1/(1 - exp(-k tau)) (2 when the interval equals the half-life), the
+  loading dose and its uniqueness (the only first dose that, with the same maintenance dose and
+  interval afterwards, makes every peak equal to the steady-state peak), the peak-to-trough ratio 2^(tau/t_half), and the approach to
+  the new steady state after a change of the maintenance dose. With t_half = log 2 / k (the
+  elimination half-life) and n >= 1, the n-th trough (just before the dose at time n tau) and
+  the n-th peak (just after the dose at time (n - 1) tau) are each the fraction
+  1 - 2^(-n tau/t_half) of their respective steady-state values. As a formula in the elapsed time t,
+  1 - 2^(-t/t_half) is below 90 % at t = 3 half-lives and at least 90 % at t = 4 half-lives;
+  for the troughs t = n tau is the time of the trough, while each peak reaches the same fraction
+  one dosing interval earlier. Separately, for a constant-rate infusion with
+  k > 0 and a positive rate and volume, the explicit solution of the linear model equation
+  starting from zero concentration is shown to be the unique such solution (among functions
+  that satisfy the equation for all real t), and its fraction of steady state at any time
+  t >= 0 is the same formula 1 - 2^(-t/t_half). As a contrast, for Michaelis-Menten
+  elimination: for Km > 0 and a positive infusion rate, a positive steady state exists exactly
+  when the rate is below Vmax; it rises more than proportionally with the rate (as long as the
+  increased rate is still below Vmax); and above Vmax (with V > 0, Vmax >= 0, Km >= 0) every
+  nonnegative solution on t >= 0 that satisfies the stated hypotheses tends to infinity. There is no general existence theorem for solutions; a
+  constant solution below Vmax and explicit example solutions are formalized. An axiom audit
+  makes the build fail if any theorem or definition of the four main modules or of the witness
+  module (excluding internal names and automatically generated equation lemmas) uses an axiom
+  other than propext, Classical.choice and Quot.sound. All statements are about the
+  mathematical model, not clinical dosing advice.
+type: software
+authors:
+  - family-names: Ogawa
+    given-names: Takashi
+    orcid: "https://orcid.org/0009-0001-4735-889X"
+version: 1.0.0
+doi: 10.5281/zenodo.24707475
+date-released: 2026-12-01
+license: MIT
+keywords:
+  - pharmacokinetics
+  - repeated dosing
+  - steady state
+  - accumulation
+  - loading dose
+  - Lean 4
+  - formal verification
